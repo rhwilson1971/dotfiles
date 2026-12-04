@@ -107,3 +107,6 @@ source $ZSH/oh-my-zsh.sh
 # alias ohmyzsh="mate ~/.oh-my-zsh"
 eval "$(starship init zsh)"
 
+
+# opencode
+export PATH=/Users/drreubenwilson/.opencode/bin:$PATH
