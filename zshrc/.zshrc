@@ -108,5 +108,30 @@ source $ZSH/oh-my-zsh.sh
 eval "$(starship init zsh)"
 
 
+# emv: move files into a subfolder, optionally changing into it (-cd).
+# A script cannot change the parent shell's directory, so this function runs
+# the emv script and makes the change itself. See api_tools/README.md.
+emv() {
+  local dest_file dest rc
+  dest_file="$(mktemp "${TMPDIR:-/tmp}/emv.XXXXXX")" || return 1
+  EMV_CD_FILE="$dest_file" command emv "$@"
+  rc=$?
+  dest="$(<"$dest_file")"
+  rm -f -- "$dest_file"
+  if [[ -n "$dest" && -d "$dest" ]]; then
+    builtin cd -- "$dest" || return 1
+  fi
+  return $rc
+}
+
+
 # opencode
 export PATH=/Users/drreubenwilson/.opencode/bin:$PATH
+
+# Hermes Agent command
+case ":$PATH:" in *":$HOME/.local/bin:"*) ;; *) export PATH="$HOME/.local/bin:$PATH" ;; esac
+
+
+# Added by Antigravity CLI installer
+export PATH="/Users/drreubenwilson/.local/bin:$PATH"
+eval "$(rbenv init - zsh)"
